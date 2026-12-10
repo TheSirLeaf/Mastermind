@@ -4,8 +4,8 @@ import type { ReactNode } from 'react';
 /**
  * Contrato compartilhado entre Editor, Pacotes e Apresentação.
  *
- * ATENÇÃO: este arquivo é protegido pelo AGENTS_CONTRACT.md. Mudanças exigem PR
- * com aprovação de pelo menos 1 outro agente.
+ * ATENÇÃO: pacotes importados e apresentações salvas dependem destes tipos. Mudanças
+ * precisam continuar abrindo pacotes e arquivos antigos.
  */
 
 /** Especificação livre de um pacote. Cada pacote define sua própria interface. */

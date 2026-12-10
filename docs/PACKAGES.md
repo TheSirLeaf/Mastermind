@@ -126,11 +126,21 @@ O pacote de código usa isso para a digitação e para os destaques de linha (`s
 3. Insira o pacote em um slide, mude os campos do inspetor e use **Visualizar** (menu ☰) para ver a animação.
 4. Para compartilhar: **Exportar** gera o `.dialcron-pkg.json` de volta.
 
-Um pacote importado fica salvo neste navegador. Pacotes só rodam código de quem os criou,
-então importe apenas arquivos de fontes em que você confia.
+Um pacote importado fica salvo neste navegador. Ao salvar a apresentação em `.mmdeck`, os pacotes
+importados que ela usa vão junto no arquivo; quem abrir em outro computador recebe a oferta de instalá-los.
+
+### Onde o código do pacote roda
+
+- **`runtime` e transições** de pacotes importados rodam só na apresentação, dentro de um iframe com
+  `sandbox` (origem isolada, sem acesso ao armazenamento do editor). No palco de edição eles não rodam.
+- **`render`** ainda roda na janela do editor quando o pacote é inserido ou o formulário muda.
+
+Mesmo com esse isolamento, um pacote é código de quem o criou: importe apenas arquivos de fontes
+em que você confia.
 
 ## Pacotes embutidos (para o time do projeto)
 
-Os pacotes que vêm no app (`src/packages/code`, `chart`, `sim`) são escritos em TypeScript/React com a
-mesma estrutura (`PackageDef`, em `src/packages/core/types.ts`) e registrados em `src/packages/index.ts`.
-Mudanças em `types.ts` são contrato compartilhado: veja o `AGENTS_CONTRACT.md`.
+Os pacotes que vêm no app (`src/packages/code`, `chart`, `sim`, `qr`, `slingshot`) são escritos em
+TypeScript com a mesma estrutura (`PackageDef`, em `src/packages/core/types.ts`) e registrados em
+`src/packages/index.ts`. `types.ts` é o contrato de todos os pacotes, inclusive os importados: mudanças
+nele precisam continuar abrindo pacotes e apresentações antigos.

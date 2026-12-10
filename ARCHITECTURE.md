@@ -1,7 +1,32 @@
 # Mastermind — Architecture Decision Record
 
 **Date:** 2026-11-10
-**Status:** Accepted
+**Status:** Accepted (implemented; see the update below)
+
+---
+
+## Update — 2026-12
+
+The stack decision held. The migration plan below is done, and these points now differ from
+the original design (the README has the current overview):
+
+- **`render` returns an HTML string, not React nodes.** The stage is the deck's real HTML inside an
+  iframe, so packages render to markup inserted in the slide (`registry.toHTML(id, spec)`).
+- **The in-iframe editing engine is TypeScript.** `src/packages/core/editorBridge.script.ts` is
+  compiled to a string by the `?inline-script` Vite plugin (`vite.inlineScript.ts`) and injected into
+  the stage.
+- **Work file `.mmdeck`.** A zip (`manifest.json`, `deck.json`, `media/*`, `packages.json`) replaces
+  saving the exported HTML; `.html` stays the presentation format. See `src/packages/core/mmdeck.ts`.
+- **Isolation.** Previews, presentation, presenter view and audience screens run in sandboxed iframes
+  (`frameSandbox.ts`, opaque origin). Imported packages' `runtime` and transition scenes are not sent
+  to the editing stage. Their `render` still runs in the editor window (open item).
+- **More built-in packages:** `sim` (simulated screen), `qr` and `slingshot` (also a slide transition),
+  besides `code` and `chart`. Packages can declare `transitions` and `timeline` events.
+- **Live rooms.** A Cloudflare Worker with a Durable Object (`worker/`) serves audience chat (`/join`)
+  and the projector screen (`/screen`). These screens are lazy-loaded entries in `main.tsx`.
+- **Installable app.** `manifest.webmanifest` (with a `.mmdeck` file handler) and a network-first
+  service worker (`public/sw.js`) registered only in production builds.
+- **Process.** The three-agent workflow ended; its contract and board are kept in `docs/history/`.
 
 ---
 

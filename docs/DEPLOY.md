@@ -96,6 +96,16 @@ para não publicar duas vezes.
 A versão mostrada ao lado de "Rascunho salvo" vem do campo `version` do `package.json`. Para lançar uma
 versão nova: `npm version minor` (ou `patch`/`major`), faça o push e o deploy publica já com ela.
 
+## App instalável e cache
+
+O build de produção registra o service worker `public/sw.js`. Ele busca sempre na rede primeiro e só
+usa o cache quando não há conexão, então um deploy novo aparece na próxima visita sem nada a fazer.
+Rotas `/api` nunca entram no cache. Se mudar a estratégia de cache, troque o nome em `CACHE`
+(`mastermind-app-v1`) para o navegador descartar o cache antigo.
+
+O `manifest.webmanifest` declara o tipo `.mmdeck`. Com o app instalado pelo Chrome ou pelo Edge, um
+`.mmdeck` aberto no sistema vai direto para o editor.
+
 ## Cuidados
 
 - O app carrega `presentation-template.html` da raiz do site (pasta `public/`), então o site precisa ficar
